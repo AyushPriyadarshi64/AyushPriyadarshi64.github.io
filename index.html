@@ -4,23 +4,270 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ayush Priyadarshi</title>
-  <meta name="robots" content="noindex">
-  <style>
-    :root{--bg:#F8F6FA;--ink:#241F2B;--muted:#665D70;--leaf:#6A3F9E}
-    @media (prefers-color-scheme: dark){:root{--bg:#16131A;--ink:#E8E3EE;--muted:#A49BAF;--leaf:#B99AE6}}
-    html,body{height:100%;margin:0}
-    body{display:grid;place-items:center;background:var(--bg);color:var(--ink);
-      font-family:Georgia,"Times New Roman",serif;text-align:center;padding:1.5rem;box-sizing:border-box}
-    h1{font-weight:600;font-size:2rem;margin:0 0 .6rem;letter-spacing:-.01em}
-    p{margin:0;color:var(--muted);font-family:system-ui,sans-serif;font-size:1rem}
-    .bar{width:3rem;height:3px;background:var(--leaf);margin:1.1rem auto;border-radius:2px}
-  </style>
+  <meta name="description" content="Ayush Priyadarshi — B.Tech. Mathematics and Computing, IISc Bengaluru.">
+  <!-- Owner's choice: the site is reachable by its link but should not appear in search results. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Work+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=16">
+  <script src="assets/js/site.js?v=16"></script>
 </head>
 <body>
-  <main>
-    <h1>Ayush Priyadarshi</h1>
-    <div class="bar"></div>
-    <p>This website is under maintenance. Please check back soon.</p>
-  </main>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="inner">
+    <a class="brand" href="#top">Ayush Priyadarshi</a>
+    <nav id="site-nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#other">Other</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#coursework">Coursework</a>
+      <a href="#beyond">Beyond</a>
+    </nav>
+    <button class="toggle menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" title="Menu">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <button class="toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- ================= HEADER ================= -->
+  <div class="hero">
+    <div>
+      <h1>Ayush Priyadarshi</h1>
+      <p class="degree mono">B.Tech. Mathematics and Computing @ IISc Bengaluru<br>
+        SAT/SMT Solvers · Logic and Verification · Theorem Provers</p>
+      <div class="links">
+        <a href="mailto:ayushp@iisc.ac.in" aria-label="Email">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3l-8 4.9zM5.2 7l6.8 4.2L18.8 7H5.2z"/></svg>Email</a>
+        <a href="https://github.com/AyushPriyadarshi64" aria-label="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+      </div>
+    </div>
+    <img class="pfp pfp-day" src="assets/img/photo-day.jpg" alt="Ayush Priyadarshi" width="600" height="600">
+    <img class="pfp pfp-night" src="assets/img/photo-night.jpg" alt="Ayush Priyadarshi" width="600" height="600">
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="reveal">
+    <h2>About</h2>
+    <p>I am a final-year undergraduate student pursuing a <a href="https://btech-ug.iisc.ac.in/programs/mathematics-and-computing">B.Tech. in Mathematics and Computing</a> at the <a href="https://iisc.ac.in/"><strong>Indian Institute of Science (IISc), Bengaluru</strong></a>. My research interests lie in automated reasoning, formal verification, and theorem proving, with a particular interest in SAT solving and proof systems.</p>
+    <p>I am fascinated by the challenge of making automated reasoning both possible and practical, and by what it takes for machines to reason rigorously at scale. I enjoy the interplay between logic, mathematics, and computation, especially turning abstract ideas into effective reasoning procedures. My interests have grown from formalizing mathematics and verifying reactive systems to automated reasoning, and I am currently exploring proof generation and certification techniques for model counting, with the broader goal of making automated reasoning systems both efficient and trustworthy.</p>
+    <p>Outside academics, much of my free time goes into playing chess, which has been a long-standing passion of mine. Beyond chess, I enjoy a variety of card games and have recently taken an interest in geography-based games. I also love hiking and exploring new places whenever I get the opportunity.</p>
+  </section>
+
+  <!-- ================= RESEARCH (verbatim from CV) ================= -->
+  <section id="research" class="reveal">
+    <h2>Research</h2>
+
+    <div class="entry">
+      <h3>Certifying Arjun: Verifiable Count-Preserving Preprocessing for Model Counting</h3>
+      <div class="meta"><span>Research Fellow, NTU Global Connect Fellowship (GCF) · Nanyang Technological University, Singapore</span><span>Jul 2026 – Aug 2026</span></div>
+      <p class="adv">Advisor: <a href="https://tanyongkiam.github.io/">Prof. Yong Kiam Tan</a> (NTU)</p>
+      <ul>
+        <li>Studied the foundations of certified preprocessing for model counting, including SAT and projected #SAT, Arjun’s preprocessing pipeline, independent supports, Padoa’s theorem, and clausal proof systems (DRAT/LRAT and incremental LIDRUP).</li>
+        <li>Developed an incremental SAT-based approach to certify independent-set minimization using Padoa’s theorem and LIDRUP proofs, enabling a single machine-checkable proof to certify multiple variable eliminations.</li>
+        <li>Implemented and evaluated seven certificate-generation strategies using CaDiCaL and independent LIDRUP checkers on Model Counting Competition 2025 benchmarks, achieving certification times of 0.37× and 0.92× Arjun’s original solving time on tracks 1 and 3, respectively.</li>
+      </ul>
+      <div class="actions"><a class="locked" href="https://drive.google.com/file/d/1nZQUQ6aVbWpBrFDfQU3XZASyG9S67Y5v/view?usp=sharing" title="Restricted: request access through Google Drive" target="_blank" rel="noopener">Poster</a></div>
+    </div>
+
+    <div class="entry">
+      <h3>Independent Study Project (ISP) – Continuation of the research at GCF</h3>
+      <div class="meta"><span>Student Researcher · IISc, Bengaluru</span><span>Aug 2026 – Present</span></div>
+      <p class="adv">Advisor: <a href="https://tanyongkiam.github.io/">Prof. Yong Kiam Tan</a> (NTU) | Local Advisor: <a href="https://www.csa.iisc.ac.in/~deepakd/">Prof. Deepak D’Souza</a> (IISc)</p>
+      <ul>
+        <li>Extended the certification framework to gate-based variable elimination, studying regular and irregular gate detection from CNF clauses and modifying Arjun’s underlying solver to emit gate-based definability hints that can be verified using the existing Padoa-based framework.</li>
+        <li>Investigated a QBF-based formulation of preprocessing and established how formula simplification techniques, including bounded variable elimination, equivalence replacement, subsumption, and strengthening, can be expressed through QRAT proof steps.</li>
+        <li>Designed and implemented a domain-specific certificate checker on top of lidrup-check, with a formal verification procedure tracking the initial, evolving (live), and final projection sets, and enforcing invariants governing variable additions and removals, fused and baked variables, and valid definability queries.</li>
+        <li>Developed a hash-table-based clause validation mechanism to verify proof input clauses against the original formula, including twin-variable mappings, selector clauses, variable offsets, and fused-variable encodings; extended the solver-side proof-generation workflow to support both additions to and removals from the projection set.</li>
+      </ul>
+      <div class="actions"><a class="locked" href="https://drive.google.com/file/d/1-cLUtq7lTvQCbfaozjoXtqJMGeVvrKSd/view?usp=sharing" title="Restricted: request access through Google Drive" target="_blank" rel="noopener">Report</a><a class="locked" href="https://drive.google.com/file/d/1ErvePNixm_N9GJ3a0poieQAGIHEgxxWf/view?usp=sharing" title="Restricted: request access through Google Drive" target="_blank" rel="noopener">Presentation</a></div>
+    </div>
+
+    <div class="entry">
+      <h3>MTL Testing</h3>
+      <div class="meta"><span>Research Project · IISc, Bengaluru</span><span>Sep 2025 – Mar 2026</span></div>
+      <p class="adv">Advisor: <a href="https://www.csa.iisc.ac.in/~deepakd/">Prof. Deepak D’Souza</a> (IISc)</p>
+      <ul>
+        <li>Studied propositional, first-order, and temporal logics, with emphasis on STL, LTL, and MTL.</li>
+        <li>Designed a testing procedure for a black-box Mealy machine in an untimed setting using an LTL specification.</li>
+        <li>Explored adaptive test generation for CPS in IA-STL via a strategy automaton, modeling interaction as a cooperative reachability game and deriving a winning strategy.</li>
+        <li>Studied online conformance testing of real-time systems using timed automata, symbolic zone-based reachability, and a sound, probabilistically complete randomized algorithm in T-UPPAAL.</li>
+        <li>Modeled auto-reclosure as a Timed Input Output Automata (TIOA).</li>
+      </ul>
+      <div class="actions"><a class="gh" href="https://github.com/AyushPriyadarshi64/MTL-Testing" aria-label="Code on GitHub" title="Code on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a></div>
+    </div>
+
+    <div class="entry">
+      <h3>IED Testing</h3>
+      <div class="meta"><span>Research Intern · IISc, Bengaluru</span><span>May 2025 – Jul 2025</span></div>
+      <p class="adv">Advisor: <a href="https://www.csa.iisc.ac.in/~deepakd/">Prof. Deepak D’Souza</a> (IISc)</p>
+      <ul>
+        <li>Developed functions for parsing, visualizing, plotting, transmitting, and modifying SV packets/frames to enable flexible interoperability testing.</li>
+        <li>Engineered signal-processing features including least-squares fitting, FFT-based frequency estimation, and time-aligned analog/GOOSE plotting.</li>
+        <li>Implemented phasor-based differential current analysis by generating sinusoidal signals (IA, IB, IC) and computing IDL1/2/3 vectors for multi-winding transformer fault detection.</li>
+        <li>Designed an interactive test generator using numerical-methods-based algorithms, integrating real-time stream monitoring with automated reliability validation scripts.</li>
+        <li>Studied compositional testing of real-time systems using Timed Input Output Automata (TIOA).</li>
+      </ul>
+      <div class="actions"><a class="gh" href="https://github.com/AyushPriyadarshi64/IED-Testing" aria-label="Code on GitHub" title="Code on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a></div>
+    </div>
+
+    <div class="entry">
+      <h3>Member, Programming Languages Lab</h3>
+      <div class="meta"><span>IISc, Bengaluru</span><span>Aug 2025 – Present</span></div>
+      <ul>
+        <li>Engaged in research on program verification and formal methods, with focus on logic-based reasoning and proofs.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ================= PROJECTS (verbatim from CV) ================= -->
+  <section id="projects" class="reveal">
+    <h2>Projects</h2>
+
+    <div class="entry">
+      <h3>Flow-Sensitive Points-to Analysis Tool</h3>
+      <div class="meta"><span>Java, Soot Framework, Program Analysis</span><span>Oct 2025 – Dec 2025</span></div>
+      <ul>
+        <li>Implemented an intra-procedural, flow-sensitive may-points-to analysis for Java programs using the Soot framework.</li>
+        <li>Constructed Jimple IR, Control-Flow Graphs (CFGs) and defined a custom points-to lattice and wrote monotone transfer functions for pointer-related statements. Developed a worklist solver using Kildall’s fixpoint algorithm to compute the least fixpoint of points-to facts at every program point.</li>
+        <li>Handled pointer operations with sound may-analysis semantics using weak updates on field writes for correctness and generated complete analysis traces including Jimple output, CFG DOT files/PNGs, and per-program-point points-to information; added a Python comparator to verify outputs against expected results.</li>
+      </ul>
+      <div class="actions"><a class="gh" href="https://github.com/AyushPriyadarshi64/Points-to-Analysis" aria-label="Code on GitHub" title="Code on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a></div>
+    </div>
+
+    <div class="entry">
+      <h3>Minimum Spanning Trees in Lean 4</h3>
+      <div class="meta"><span>Lean 4, Graph Algorithms, Theorem Proving</span><span>Jan 2025 – Apr 2025</span></div>
+      <!-- TODO: revisit bullets after the O(mn) proof is reviewed -->
+      <ul>
+        <li>Formally defined key graph-theoretic concepts and structured a correct proof development for Kruskal’s algorithm using SimpleGraph in Mathlib4.</li>
+        <li>Implemented a LinearOrder instance and defined a weighted graph to verify a naive Kruskal’s algorithm proof.</li>
+        <li>Proved theorems for the Partition ADT and used UnionFind (Batteries) to construct graphs as lists/arrays with pointer-based structures.</li>
+        <li>Created RootFinder and RootMerger as equivalents of Find and Union to implement Kruskal’s algorithm using a custom UnionFind (without path compression).</li>
+      </ul>
+      <!-- TEMPORARY: GitHub link intentionally points to a repo that does not exist (GitHub 404) while the user reviews the MST proofs. Real repo: https://github.com/AyushPriyadarshi64/MSTLean4 -->
+      <div class="actions"><a class="gh" href="https://github.com/AyushPriyadarshi64/MST-Lean4" aria-label="Code on GitHub" title="Code on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a></div>
+    </div>
+
+    <div class="entry">
+      <h3>Algorithmic Rationality Project</h3>
+      <div class="meta"><span>Game Theory, Cryptography</span><span>Feb 2026 – Mar 2026</span></div>
+      <ul>
+        <li>Studied a game-theoretic framework modeling strategies as Turing machines with costly computation.</li>
+        <li>Analyzed effects of computational constraints on Nash equilibrium, including existence under bounded computation.</li>
+        <li>Explored links between game-theoretic implementation and cryptographic security, e.g. zero-knowledge simulation.</li>
+        <li>Investigated rational cryptography, focusing on mediator implementation and incentive-compatible protocol design.</li>
+      </ul>
+      <!-- Report link intentionally points to a file that is NOT on the site, so it shows a "not found" page. Never add this file. -->
+      <div class="actions"><a href="assets/reports/algorithmic-rationality-report.pdf">Report</a></div>
+    </div>
+  </section>
+
+  <!-- ================= OTHER PROJECTS (verbatim from CV) ================= -->
+  <section id="other" class="reveal compact">
+    <h2>Other Projects</h2>
+
+    <div class="entry">
+      <div class="meta row"><h3>Relative Neighborhood Graphs</h3><span>Mar 2026</span></div>
+      <ul>
+        <li>Presented Lingas’s linear-time algorithm that builds the relative neighborhood graph from the Delaunay triangulation using only linked lists.</li>
+        <li>Covered the reduction to simple polygons via the convex hull and Euclidean MST, witness propagation over dual trees, and the extension to β-skeletons.</li>
+      </ul>
+      <div class="actions"><a href="assets/slides/rng-slides.pdf">Slides</a></div>
+    </div>
+
+    <div class="entry">
+      <div class="meta row"><h3>Verbose Lean Proofs Lab</h3><span>Mar 2026</span></div>
+      <ul>
+        <li>Part of the course MA 207: Proofs Lab with Lean. Contains my solutions to the twelve exercise sheets, written as Lean code in Verbose Lean (a controlled natural language for Lean 4), along with handwritten solutions.</li>
+        <li>The sheets range from quantifiers, implication and negation to limits of sequences, Cauchy sequences, continuity and the Intermediate Value Theorem.</li>
+      </ul>
+      <div class="actions"><a class="gh" href="https://github.com/AyushPriyadarshi64/Verbose-Lean-Proofs-Lab" aria-label="Code on GitHub" title="Code on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a></div>
+    </div>
+
+    <div class="entry">
+      <div class="meta row"><h3>CYK Parser</h3><span>Mar 2025</span></div>
+      <ul>
+        <li>Implemented a CFL-reachability solver in Python that decides whether some source-to-target path in an edge-labelled graph spells a word of a Chomsky Normal Form grammar.</li>
+      </ul>
+      <div class="actions"><a class="gh" href="https://github.com/AyushPriyadarshi64/CYK-Algorithm" aria-label="Code on GitHub" title="Code on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a></div>
+    </div>
+
+    <div class="entry">
+      <div class="meta row"><h3>Presburger Logic and Semilinear Sets</h3><span>Mar 2025</span></div>
+      <ul>
+        <li>Group seminar on the decidability of Presburger arithmetic, the first-order theory of the natural numbers with addition, covering the automata-based decision procedure and the correspondence with semilinear sets.</li>
+        <li>The slides below are my part of the presentation; the full presentation is available on GitHub.</li>
+      </ul>
+      <div class="actions"><a href="assets/slides/plss-slides.pdf">Slides</a><a class="gh" href="https://github.com/AyushPriyadarshi64/PresburgerLogic_SemilinearSets" aria-label="Code on GitHub" title="Code on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a></div>
+    </div>
+
+    <div class="entry">
+      <div class="meta row"><h3>PAC Learning (Winter Project)</h3><span>Dec 2024 – Jan 2025</span></div>
+      <ul>
+        <li>Studied the PAC learning framework from <em>An Introduction to Computational Learning Theory</em> (Kearns and Vazirani, Chapters 1–4) under Prof. Pandurangan.</li>
+        <li>Covered Occam learning, sample-complexity bounds via the VC dimension, and boosting weak learners into strong ones.</li>
+      </ul>
+      <div class="actions"><a href="assets/slides/clt-project.pdf">Slides</a></div>
+    </div>
+
+    <div class="entry">
+      <div class="meta row"><h3>Learning Lean 4 (Summer Project)</h3><span>May 2024 – Jul 2024</span></div>
+      <ul>
+        <li>Learned Lean 4 under Prof. Gadgil through <em>Mathematics in Lean</em> (Chapters 1–6) and <em>Mechanics of Proof</em>.</li>
+        <li>Wrote Lean 4 solutions to the levels of the Natural Number Game, which builds arithmetic on the natural numbers from the Peano axioms.</li>
+      </ul>
+      <!-- Report link intentionally points to a file that is NOT on the site, so it shows a "not found" page. Never add this file. -->
+      <div class="actions"><a href="assets/reports/lean-study-report.pdf">Report</a><a href="https://github.com/AyushPriyadarshi64/NNG4-Solutions">NNG solutions</a></div>
+    </div>
+  </section>
+
+  <!-- ================= TEACHING (verbatim from CV) ================= -->
+  <section id="teaching" class="reveal">
+    <h2>Teaching</h2>
+    <div class="entry">
+      <h3>Teaching Assistant, Design and Analysis of Algorithms (E0 225)</h3>
+      <div class="meta"><span>IISc, Bengaluru</span><span>Aug 2026 – Dec 2026</span></div>
+      <p class="adv">Instructors: <a href="https://www.csa.iisc.ac.in/~saladi/">Prof. Rahul Saladi</a> and <a href="https://www.csa.iisc.ac.in/~anandl/">Prof. Anand Louis</a></p>
+      <p>Topics: data structures and algorithms, network flows, LP, NP-completeness, approximation and randomized algorithms.</p>
+      <ul>
+        <li>Designed assignment questions and conducted TA sessions and office hours.</li>
+        <li>Graded assignments, and graded questions from the mid-semester and end-semester exams.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= COURSEWORK & TESTS (verbatim from CV) ================= -->
+  <section id="coursework" class="reveal">
+    <h2>Relevant Coursework</h2>
+    <ul class="rows">
+      <li><span class="k">Programming Languages and Verification</span><span>Program Analysis and Verification, Formal Methods in Software Engineering, Proofs and Programs (with Lean 4), Proofs Lab with Lean Prover (with Verbose Lean).</span></li>
+      <li><span class="k">Theoretical Computer Science</span><span>Automata and Computability, Theoretical Foundations of Cryptography, Design and Analysis of Algorithms, Computational Geometry, Game Theory.</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= BEYOND RESEARCH ================= -->
+  <section id="beyond" class="reveal">
+    <h2>Beyond Research</h2>
+    <div class="soon sans">Coming soon.</div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> Ayush Priyadarshi</span>
+  </footer>
+</main>
+
+
 </body>
 </html>
